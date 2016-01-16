@@ -36,6 +36,9 @@ sudo apt-get install redis-server
 # Git repository
 ```
 sudo apt-get install git
+git clone https://github.com/vician/jizdoteka.cz
+cd jizdoteka.cz
+bundle install
 ```
 
 # Init
@@ -55,4 +58,13 @@ TERM_CHILD=1 QUEUES=* rake resque:work &
 rails s
 ```
 
-# Apache temporary fix
+## Apache temporary fix
+```
+ProxyPass / http://localhost:3000 retry=0
+ProxyPassReverse / http://localhost:3000
+```
+
+## Nginx temporary fix
+```
+
+```
